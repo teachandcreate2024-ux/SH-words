@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SH Sound - Learn English!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.8/index.min.css" rel="stylesheet">
+    <style>
+        * { font-family: 'Nunito', sans-serif; box-sizing: border-box; }
+        body { min-height: 100vh; overflow-x: hidden; background: #FFF5EE; position: relative; }
+        
+        .kids-bg {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; opacity: 0.08;
+            background-image: radial-gradient(circle at 10% 10%, #FF6B6B 4%, transparent 4%), radial-gradient(circle at 30% 20%, #FFE66D 5%, transparent 5%), radial-gradient(circle at 50% 15%, #4ECDC4 4%, transparent 4%), radial-gradient(circle at 70% 25%, #A8E6CF 5%, transparent 5%), radial-gradient(circle at 90% 10%, #FF8E53 4%, transparent 4%), radial-gradient(circle at 20% 50%, #C084FC 4%, transparent 4%), radial-gradient(circle at 40% 60%, #F472B6 5%, transparent 5%), radial-gradient(circle at 60% 45%, #34D399 4%, transparent 4%), radial-gradient(circle at 80% 55%, #FBBF24 5%, transparent 5%), radial-gradient(circle at 15% 80%, #FF6B6B 4%, transparent 4%), radial-gradient(circle at 35% 75%, #60A5FA 5%, transparent 5%), radial-gradient(circle at 55% 85%, #4ECDC4 4%, transparent 4%), radial-gradient(circle at 75% 70%, #FFE66D 5%, transparent 5%), radial-gradient(circle at 95% 80%, #A8E6CF 4%, transparent 4%);
+        }
+        
+        .floating-emoji { position: fixed; pointer-events: none; z-index: 0; font-size: 40px; animation: floatEmoji 4s ease-in-out infinite; }
+        @keyframes floatEmoji { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(12deg); } }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.08); } 70% { transform: scale(0.92); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+        @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(59,130,246,0.3); } 50% { box-shadow: 0 0 25px rgba(59,130,246,0.7); } }
+        @keyframes bingoMark { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+        @keyframes rainbow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-20px); } 60% { transform: translateY(-10px); } }
+        @keyframes letterPop { 0% { transform: scale(0) rotate(-180deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+        
+        .animate-bounceIn { animation: bounceIn 0.6s ease-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-slideUp { animation: slideUp 0.5s ease-out; }
+        .animate-pulse { animation: pulse 1.5s ease-in-out infinite; }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+        .animate-wiggle { animation: wiggle 0.5s ease-in-out; }
+        .animate-pop { animation: pop 0.3s ease-out; }
+        .animate-glow { animation: glow 1s ease-in-out infinite; }
+        .animate-bingoMark { animation: bingoMark 0.3s ease-out; }
+        .animate-bounce { animation: bounce 1s ease-in-out infinite; }
+        .animate-letterPop { animation: letterPop 0.4s ease-out; }
+        
+        .tab-active { background: #FF6B6B; color: white; box-shadow: 0 4px 15px rgba(255,107,107,0.4); transform: scale(1.05); }
+        .tab-inactive { background: #E8E8E8; color: #666; }
+        .tab-inactive:hover { background: #D0D0D0; }
+        
+        .btn-red { background: #FF6B6B; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,107,107,0.3); }
+        .btn-red:hover { background: #EE5A5A; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,107,107,0.4); }
+        .btn-teal { background: #4ECDC4; transition: all 0.3s; box-shadow: 0 4px 15px rgba(78,205,196,0.3); }
+        .btn-teal:hover { background: #3DBDB4; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(78,205,196,0.4); }
+        .btn-orange { background: #FF8E53; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,142,83,0.3); }
+        .btn-orange:hover { background: #E07E45; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,142,83,0.4); }
+        .btn-purple { background: #A855F7; transition: all 0.3s; box-shadow: 0 4px 15px rgba(168,85,247,0.3); }
+        .btn-purple:hover { background: #9333EA; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(168,85,247,0.4); }
+        .btn-blue { background: #3B82F6; transition: all 0.3s; box-shadow: 0 4px 15px rgba(59,130,246,0.3); }
+        .btn-blue:hover { background: #2563EB; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(59,130,246,0.4); }
+        .btn-green { background: #10B981; transition: all 0.3s; box-shadow: 0 4px 15px rgba(16,185,129,0.3); }
+        .btn-green:hover { background: #059669; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(16,185,129,0.4); }
+        
+        .correct-answer { background: #10B981 !important; color: white !important; border-color: #10B981 !important; }
+        .wrong-answer { background: #EF4444 !important; color: white !important; border-color: #EF4444 !important; }
+        .letter-option { transition: all 0.2s; cursor: pointer; }
+        .letter-option:hover { transform: scale(1.15); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .memory-card { transition: all 0.3s; }
+        .memory-card:hover { transform: scale(1.05); }
+        .confetti-piece { position: fixed; width: 14px; height: 14px; border-radius: 50%; animation: confetti 3s ease-out forwards; pointer-events: none; z-index: 9999; }
+        .section-hidden { display: none; }
+        .section-visible { display: block; animation: slideUp 0.5s ease-out; }
+        
+        .ws-cell { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: all 0.15s; border: 3px solid #E5E7EB; background: white; user-select: none; }
+        .ws-cell:hover { background: #F0F9FF; border-color: #93C5FD; }
+        .ws-cell.selected { background: #BFDBFE; border-color: #3B82F6; color: #1E40AF; }
+        .ws-cell.found { background: #BBF7D0; border-color: #22C55E; color: #166534; }
+        
+        .hangman-letter { width: 72px; height: 78px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; border-radius: 14px; cursor: pointer; transition: all 0.2s; border: 4px solid #D1D5DB; background: white; }
+        .hangman-letter:hover { transform: scale(1.1); border-color: #8B5CF6; }
+        .hangman-letter.correct { background: #10B981; color: white; border-color: #10B981; }
+        .hangman-letter.wrong { background: #EF4444; color: white; border-color: #EF4444; opacity: 0.5; }
+        
+        .wheel-container { width: 440px; height: 440px; position: relative; }
+        .wheel-arrow { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 50px; z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+        
+        .score-badge { background: #FFE66D; color: #333; border: 3px solid #F59E0B; }
+        .level-badge { background: #4ECDC4; color: white; border: 3px solid #2DD4BF; }
+        .panel { background: white; border: 3px solid #E5E7EB; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        
+        .sound-btn {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            border: none; border-radius: 50%; width: 72px; height: 72px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 3px 12px rgba(59,130,246,0.35);
+            font-size: 34px;
+        }
+        .sound-btn:hover { transform: scale(1.18); box-shadow: 0 5px 20px rgba(59,130,246,0.5); }
+        .sound-btn:active { transform: scale(0.92); }
+        .sound-btn.playing { animation: pop 0.3s ease-out; background: linear-gradient(135deg, #10B981, #059669); }
+        
+        .bingo-cell {
+            width: 220px; height: 220px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-radius: 24px; cursor: pointer; transition: all 0.2s;
+            border: 5px solid #E5E7EB; background: white;
+            font-size: 28px; font-weight: 800;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .bingo-cell:hover { transform: scale(1.08); border-color: #8B5CF6; box-shadow: 0 8px 28px rgba(139,92,246,0.3); }
+        .bingo-cell.marked { background: #BBF7D0; border-color: #22C55E; box-shadow: 0 8px 28px rgba(34,197,94,0.4); }
+        .bingo-img { width: 120px; height: 120px; object-fit: contain; }
+        .bingo-word { font-size: 30px; margin-top: 8px; letter-spacing: 0.5px; }
+        
+        .listen-option { transition: all 0.2s; cursor: pointer; }
+        .listen-option:hover { transform: scale(1.08); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        
+        .rainbow-text {
+            background: linear-gradient(90deg, #FF6B6B, #FF8E53, #FFE66D, #4ECDC4, #3B82F6, #A855F7, #EC4899);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 4s linear infinite;
+        }
+        
+        .letter-slot {
+            width: 72px; height: 82px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 42px; font-weight: 900;
+            border: 4px dashed #CBD5E1;
+            border-radius: 14px;
+            background: #F8FAFC;
+            transition: all 0.2s;
+        }
+        .letter-slot.filled {
+            border-style: solid;
+            border-color: #3B82F6;
+            background: #EFF6FF;
+            color: #1E40AF;
+        }
+        .letter-slot.correct {
+            border-color: #10B981;
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        .letter-slot.wrong {
+            border-color: #EF4444;
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .letter-tile {
+            width: 72px; height: 72px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 38px; font-weight: 900;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            user-select: none;
+        }
+        .letter-tile:hover { transform: scale(1.1) rotate(-5deg); }
+        .letter-tile:active { transform: scale(0.95); }
+        .letter-tile.used { opacity: 0.3; pointer-events: none; transform: scale(0.9); }
+        
+        .match-item {
+            padding: 16px 24px;
+            border-radius: 18px;
+            border: 4px solid #E5E7EB;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 800;
+            font-size: 24px;
+        }
+        .match-item:hover { transform: scale(1.05); border-color: #8B5CF6; }
+        .match-item.selected { border-color: #3B82F6; background: #EFF6FF; box-shadow: 0 0 0 4px rgba(59,130,246,0.3); }
+        .match-item.matched { border-color: #10B981; background: #D1FAE5; opacity: 0.6; pointer-events: none; }
+        .match-item.wrong-match { animation: shake 0.4s; border-color: #EF4444; background: #FEE2E2; }
+        
+        .scramble-slot {
+            width: 80px; height: 90px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 44px; font-weight: 900;
+            border: 4px dashed #CBD5E1;
+            border-radius: 14px;
+            background: #F8FAFC;
+            color: #9CA3AF;
+        }
+
+        .learn-card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        .learn-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .learn-card.flipped .learn-card-inner { transform: rotateY(180deg); }
+        .learn-card-front, .learn-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .learn-card-back { transform: rotateY(180deg); }
+
+        .sh-highlight {
+            color: #EF4444;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+    <div class="kids-bg"></div>
+    <span class="floating-emoji" style="top:6%;left:4%;animation-delay:0s;">🌈</span>
+    <span class="floating-emoji" style="top:18%;left:93%;animation-delay:0.5s;">🎨</span>
+    <span class="floating-emoji" style="top:42%;left:3%;animation-delay:1s;">🎪</span>
+    <span class="floating-emoji" style="top:68%;left:94%;animation-delay:1.5s;">🎠</span>
+    <span class="floating-emoji" style="top:82%;left:6%;animation-delay:0.3s;"></span>
+    <span class="floating-emoji" style="top:32%;left:96%;animation-delay:0.8s;"></span>
+    <span class="floating-emoji" style="top:58%;left:2%;animation-delay:1.2s;">🎈</span>
+    <span class="floating-emoji" style="top:92%;left:88%;animation-delay:0.6s;">🪁</span>
+
+    <header class="max-w-7xl mx-auto mb-5 relative z-10">
+        <div class="panel rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <span class="text-7xl animate-bounce">🌟</span>
+                <div>
+                    <h1 class="text-6xl font-extrabold rainbow-text">SH Sound Adventure</h1>
+                    <p class="text-gray-500 text-2xl font-semibold">Learn the "sh" sound! /ʃ/ 🎈</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+                <div class="score-badge rounded-2xl px-5 py-3 text-xl font-bold flex items-center gap-2 shadow-md">⭐ <span id="totalScore">0</span></div>
+                <div class="level-badge rounded-2xl px-5 py-3 text-xl font-bold flex items-center gap-2 shadow-md">🏅 Level <span id="currentLevel">1</span></div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="max-w-7xl mx-auto mb-5 relative z-10">
+        <div class="flex gap-2 flex-wrap justify-center">
+            <button onclick="switchTab('learn')" id="tab-learn" class="tab-active px-5 py-4 rounded-2xl font-extrabold text-base transition-all">📚 Learn</button>
+            <button onclick="switchTab('practice')" id="tab-practice" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">✏️ Fill Letters</button>
+            <button onclick="switchTab('choose')" id="tab-choose" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">✅ Choose</button>
+            <button onclick="switchTab('match')" id="tab-match" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🔗 Match</button>
+            <button onclick="switchTab('spell')" id="tab-spell" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all"> Spelling</button>
+            <button onclick="switchTab('bingo')" id="tab-bingo" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🎱 Bingo</button>
+            <button onclick="switchTab('wordsearch')" id="tab-wordsearch" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🔍 Search</button>
+            <button onclick="switchTab('hangman')" id="tab-hangman" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🎯 Hangman</button>
+            <button onclick="switchTab('memory')" id="tab-memory" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🧠 Memory</button>
+            <button onclick="switchTab('scramble')" id="tab-scramble" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all"> Scramble</button>
+            <button onclick="switchTab('wheel')" id="tab-wheel" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🎡 Wheel</button>
+            <button onclick="switchTab('challenge')" id="tab-challenge" class="tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all">🏆 Speed</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto relative z-10 pb-10">
+        <!-- LEARN -->
+        <div id="section-learn" class="section-visible">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">📚 Learn the "SH" Sound!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">The letters <span class="text-4xl font-extrabold text-red-500">sh</span> make the sound <span class="text-4xl font-extrabold text-blue-600">/ʃ/</span> 🔊</p>
+                <p class="text-gray-500 text-xl font-semibold mt-4">Click each card to learn the word! 🎉</p>
+            </div>
+            <div id="learnCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+            <div class="text-center mt-8">
+                <button onclick="playAllWords()" class="btn-red text-white px-10 py-5 rounded-2xl text-2xl font-extrabold"> Play All Words!</button>
+            </div>
+        </div>
+
+        <!-- PRACTICE -->
+        <div id="section-practice" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">✏️ Fill in the Missing Letters!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Look at the picture and complete the word! 🧩</p>
+                <div class="bg-gray-50 rounded-2xl p-4 inline-block border-2 border-gray-200">
+                    <span class="text-gray-700 text-2xl font-bold">Word: <span id="practiceProgress" class="text-3xl font-extrabold text-blue-600">1</span> / <span id="practiceTotal">6</span></span>
+                    <div class="w-80 h-5 bg-gray-200 rounded-full mt-3 overflow-hidden"><div id="practiceProgressBar" class="h-5 rounded-full transition-all duration-500 bg-blue-500" style="width:16%"></div></div>
+                </div>
+            </div>
+            <div id="practiceArea" class="flex flex-col items-center"></div>
+            <div id="practiceResult" class="hidden text-center mt-8">
+                <div class="panel rounded-3xl p-10 max-w-lg mx-auto">
+                    <div class="text-9xl mb-4" id="practiceResultEmoji"></div>
+                    <h3 class="text-4xl font-extrabold text-gray-800 mb-3" id="practiceResultTitle"></h3>
+                    <p class="text-gray-600 text-2xl mb-6" id="practiceResultText"></p>
+                    <button onclick="resetPractice()" class="btn-teal text-white px-8 py-4 rounded-2xl text-xl font-extrabold">🔄 Try Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHOOSE -->
+        <div id="section-choose" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">✅ Choose the Correct Word!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Look at the picture and pick the right word! 👀</p>
+                <div class="bg-gray-50 rounded-2xl p-4 inline-block border-2 border-gray-200">
+                    <span class="text-gray-700 text-2xl font-bold">Question: <span id="chooseProgress" class="text-3xl font-extrabold text-purple-600">1</span> / <span id="chooseTotal">6</span></span>
+                </div>
+            </div>
+            <div id="chooseArea" class="flex flex-col items-center"></div>
+            <div id="chooseResult" class="hidden text-center mt-8">
+                <div class="panel rounded-3xl p-10 max-w-lg mx-auto">
+                    <div class="text-9xl mb-4" id="chooseResultEmoji"></div>
+                    <h3 class="text-4xl font-extrabold text-gray-800 mb-3" id="chooseResultTitle"></h3>
+                    <p class="text-gray-600 text-2xl mb-6" id="chooseResultText"></p>
+                    <button onclick="resetChoose()" class="btn-teal text-white px-8 py-4 rounded-2xl text-xl font-extrabold">🔄 Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATCH -->
+        <div id="section-match" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🔗 Match the Pairs!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Click a picture, then click its word! 🔗</p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <div class="score-badge rounded-2xl px-5 py-3 text-xl font-bold shadow-md">Pairs: <span id="matchPairs">0</span> / <span id="matchTotal">6</span></div>
+                    <button onclick="resetMatch()" class="btn-purple text-white px-6 py-3 rounded-2xl text-lg font-extrabold">🔄 New Game</button>
+                </div>
+            </div>
+            <div id="matchArea" class="flex flex-col items-center"></div>
+        </div>
+
+        <!-- SPELLING -->
+        <div id="section-spell" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">📝 Spelling Bee!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Listen to the word and spell it! 🔊</p>
+                <div class="bg-gray-50 rounded-2xl p-4 inline-block border-2 border-gray-200">
+                    <span class="text-gray-700 text-2xl font-bold">Word: <span id="spellProgress" class="text-3xl font-extrabold text-green-600">1</span> / <span id="spellTotal">6</span></span>
+                </div>
+            </div>
+            <div id="spellArea" class="flex flex-col items-center"></div>
+            <div id="spellResult" class="hidden text-center mt-8">
+                <div class="panel rounded-3xl p-10 max-w-lg mx-auto">
+                    <div class="text-9xl mb-4" id="spellResultEmoji"></div>
+                    <h3 class="text-4xl font-extrabold text-gray-800 mb-3" id="spellResultTitle"></h3>
+                    <p class="text-gray-600 text-2xl mb-6" id="spellResultText"></p>
+                    <button onclick="resetSpell()" class="btn-teal text-white px-8 py-4 rounded-2xl text-xl font-extrabold"> Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BINGO -->
+        <div id="section-bingo" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🎱 SH Bingo!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Listen and mark the right friends! Get a line to win! 🎉</p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <div class="score-badge rounded-2xl px-5 py-3 text-xl font-bold shadow-md">Marked: <span id="bingoMarked">0</span></div>
+                    <button onclick="bingoCallWord()" class="btn-blue text-white px-6 py-3 rounded-2xl text-lg font-extrabold">📢 Call Next Word</button>
+                    <button onclick="resetBingo()" class="btn-red text-white px-6 py-3 rounded-2xl text-lg font-extrabold">🔄 New Card</button>
+                </div>
+                <div id="bingoCurrentWord" class="mt-4 hidden">
+                    <p class="text-3xl font-bold text-blue-600 mb-2">Listen: <span id="bingoWordText"></span></p>
+                    <button onclick="repeatBingoWord()" class="sound-btn mx-auto">🔊</button>
+                </div>
+            </div>
+            <div id="bingoGrid" class="flex justify-center"></div>
+        </div>
+
+        <!-- WORD SEARCH -->
+        <div id="section-wordsearch" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🔍 Word Search!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Find all hidden words! Click and drag! 🔎</p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <div class="score-badge rounded-2xl px-5 py-3 text-xl font-bold shadow-md">Found: <span id="wsFound">0</span> / <span id="wsTotal">6</span></div>
+                    <button onclick="resetWordSearch()" class="btn-red text-white px-6 py-3 rounded-2xl text-lg font-extrabold">🔄 Reset</button>
+                </div>
+                <div id="wsWordList" class="flex flex-wrap justify-center gap-3 mt-4"></div>
+            </div>
+            <div class="flex justify-center"><div id="wsGrid" class="grid gap-1 p-4 bg-gray-50 rounded-2xl border-2 border-gray-200 inline-block"></div></div>
+        </div>
+
+        <!-- HANGMAN -->
+        <div id="section-hangman" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🎯 Hangman!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Guess the word letter by letter! 🔊</p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <div class="score-badge rounded-2xl px-5 py-3 text-xl font-bold shadow-md">Score: <span id="hangScore">0</span></div>
+                    <div class="level-badge rounded-2xl px-5 py-3 text-xl font-bold shadow-md">Wrong: <span id="hangWrong">0</span> / 6</div>
+                    <button onclick="speakWord(hangWord)" class="sound-btn"></button>
+                </div>
+            </div>
+            <div id="hangArea" class="flex flex-col items-center"></div>
+        </div>
+
+        <!-- MEMORY -->
+        <div id="section-memory" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🧠 Memory Game!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Match each friend with its word! 🔊</p>
+                <div class="flex justify-center gap-6 flex-wrap">
+                    <div class="score-badge rounded-2xl px-6 py-3 text-xl font-bold shadow-md">Moves: <span id="memoryMoves">0</span></div>
+                    <div class="level-badge rounded-2xl px-6 py-3 text-xl font-bold shadow-md">Pairs: <span id="memoryPairs">0</span> / 6</div>
+                </div>
+            </div>
+            <div id="memoryGrid" class="grid grid-cols-3 md:grid-cols-6 gap-5 max-w-6xl mx-auto"></div>
+        </div>
+
+        <!-- SCRAMBLE -->
+        <div id="section-scramble" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🔤 Word Scramble!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Tap letters to build the word! </p>
+                <button onclick="speakWord(words[scrambleIndex]?.word)" class="sound-btn mx-auto mb-4" id="scrambleSoundBtn">🔊</button>
+            </div>
+            <div id="scrambleArea" class="flex flex-col items-center"></div>
+            <div id="scrambleResult" class="hidden text-center mt-8">
+                <div class="panel rounded-3xl p-10 max-w-lg mx-auto">
+                    <div class="text-9xl mb-4" id="scrambleResultEmoji"></div>
+                    <h3 class="text-4xl font-extrabold text-gray-800 mb-3" id="scrambleResultTitle"></h3>
+                    <p class="text-gray-600 text-2xl mb-6" id="scrambleResultText"></p>
+                    <button onclick="resetScramble()" class="btn-teal text-white px-8 py-4 rounded-2xl text-xl font-extrabold">🔄 Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHEEL -->
+        <div id="section-wheel" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🎡 Spin & Learn!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">Spin the wheel and meet a new friend! 🔊</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="wheel-container mb-6">
+                    <div class="wheel-arrow">▼</div>
+                    <canvas id="wheelCanvas" width="440" height="440" class="rounded-full shadow-xl"></canvas>
+                </div>
+                <button onclick="spinWheel()" id="spinBtn" class="btn-orange text-white px-10 py-5 rounded-2xl text-2xl font-extrabold mb-6">🎡 SPIN!</button>
+                <div id="wheelResult" class="hidden panel rounded-3xl p-8 max-w-md w-full text-center animate-slideUp">
+                    <img id="wheelImage" src="" alt="" class="w-64 h-64 object-contain mx-auto mb-4 animate-float rounded-2xl shadow-lg">
+                    <p id="wheelWord" class="text-8xl font-extrabold mb-2"></p>
+                    <button onclick="speakWord(currentWheelWord)" class="sound-btn mx-auto mb-4">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHALLENGE -->
+        <div id="section-challenge" class="section-hidden">
+            <div class="panel rounded-3xl p-6 mb-6 text-center">
+                <h2 class="text-5xl md:text-7xl font-extrabold rainbow-text mb-3">🏆 Speed Challenge!</h2>
+                <p class="text-gray-500 text-2xl font-semibold mb-4">How fast can you match? Beat the clock! ⏱️</p>
+                <div class="flex justify-center gap-6 flex-wrap">
+                    <div class="score-badge rounded-2xl px-6 py-3 text-xl font-bold shadow-md">⏱️ <span id="challengeTime">30</span>s</div>
+                    <div class="level-badge rounded-2xl px-6 py-3 text-xl font-bold shadow-md">✅ <span id="challengeCorrect">0</span></div>
+                </div>
+            </div>
+            <div id="challengeStart" class="text-center">
+                <button onclick="startChallenge()" class="btn-red text-white px-12 py-6 rounded-3xl text-3xl font-extrabold shadow-xl animate-pulse">🚀 Start!</button>
+            </div>
+            <div id="challengeArea" class="hidden"></div>
+            <div id="challengeResult" class="hidden text-center mt-8">
+                <div class="panel rounded-3xl p-10 max-w-lg mx-auto">
+                    <div class="text-9xl mb-4" id="challengeResultEmoji"></div>
+                    <h3 class="text-4xl font-extrabold text-gray-800 mb-3" id="challengeResultTitle"></h3>
+                    <p class="text-gray-600 text-2xl mb-2" id="challengeResultText"></p>
+                    <p class="text-gray-500 mb-6" id="challengeResultStats"></p>
+                    <button onclick="startChallenge()" class="btn-teal text-white px-8 py-4 rounded-2xl text-xl font-extrabold">🔄 Try Again</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="confettiContainer"></div>
+
+    <script>
+        const words = [
+            { letter: 'sh', word: 'sheep', image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1ce407671-b982-42a9-822f-c460e3e3770e.png' },
+            { letter: 'sh', word: 'fish', image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1e8a45c5c-19a8-48f5-a379-15fb1957e911.png' },
+            { letter: 'sh', word: 'ship', image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1fe78ee74-c4fd-40f2-8eae-9c8282963d44.png' },
+            { letter: 'sh', word: 'dish', image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/15a5dd31c-55c3-4ce0-a75e-b78443191fbf.png' },
+            { letter: 'sh', word: 'shell', image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1ae4e25e4-9b4f-4926-b2ce-579139dd7016.png' },
+            { letter: 'sh', word: 'shop', image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1c11ad712-e70c-4066-b524-8c7db8b571c1.png' }
+        ];
+
+        const wordColors = ['#F472B6','#22C55E','#3B82F6','#F59E0B','#8B5CF6','#EC4899'];
+        const allLetters = 'abcdefghijklmnopqrstuvwxyz';
+
+        const practiceWords = [
+            { word: 'sheep', pattern: 's _ e e p', blanks: [1], answer: ['h'] },
+            { word: 'fish', pattern: 'f i s _', blanks: [3], answer: ['h'] },
+            { word: 'ship', pattern: 's _ i p', blanks: [1], answer: ['h'] },
+            { word: 'dish', pattern: 'd i s _', blanks: [3], answer: ['h'] },
+            { word: 'shell', pattern: 's _ e l l', blanks: [1], answer: ['h'] },
+            { word: 'shop', pattern: 's _ o p', blanks: [1], answer: ['h'] }
+        ];
+
+        const chooseQuestions = [
+            { image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1ce407671-b982-42a9-822f-c460e3e3770e.png', correct: 'sheep', options: ['sheep','fish','ship'] },
+            { image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1e8a45c5c-19a8-48f5-a379-15fb1957e911.png', correct: 'fish', options: ['fish','sheep','ship'] },
+            { image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1fe78ee74-c4fd-40f2-8eae-9c8282963d44.png', correct: 'ship', options: ['ship','sheep','fish'] },
+            { image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/15a5dd31c-55c3-4ce0-a75e-b78443191fbf.png', correct: 'dish', options: ['dish','shell','shop'] },
+            { image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1ae4e25e4-9b4f-4926-b2ce-579139dd7016.png', correct: 'shell', options: ['shell','dish','shop'] },
+            { image: 'https://image.qwenlm.ai/public_source/4ba46729-eb87-4b04-8d30-f14acd272074/1c11ad712-e70c-4066-b524-8c7db8b571c1.png', correct: 'shop', options: ['shop','dish','shell'] }
+        ];
+
+        let totalScore = 0, currentLevel = 1;
+        let practiceIndex = 0, practiceScore = 0, currentBlank = 0;
+        let chooseIndex = 0, chooseScore = 0;
+        let matchPairsFound = 0, matchTotalPairs = 6, matchSelected = null;
+        let spellIndex = 0, spellScore = 0, spellCurrentWord = '', spellTyped = [];
+        let memoryFlipped = [], memoryMatched = [], memoryMoves = 0;
+        let scrambleIndex = 0, scrambleScore = 0, selectedLetters = [];
+        let hangWord = '', hangGuessed = [], hangWrongCount = 0, hangScoreCount = 0;
+        let challengeTimer = null, challengeTimeLeft = 30, challengeCorrectCount = 0;
+        let wsGrid = [], wsSelected = [], wsFound = [], wsDragging = false, wsStartCell = null;
+        let currentWheelWord = '';
+        let bingoCard = [], bingoMarkedCount = 0, bingoCalledWords = [], bingoWon = false;
+
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.75;
+                utterance.pitch = 1.2;
+                const voices = window.speechSynthesis.getVoices();
+                const enVoice = voices.find(v => v.lang.startsWith('en'));
+                if (enVoice) utterance.voice = enVoice;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playCorrectSound() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(523, ctx.currentTime);
+            osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
+            osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.4);
+        }
+
+        function playWrongSound() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(300, ctx.currentTime);
+            osc.frequency.setValueAtTime(200, ctx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.3);
+        }
+
+        function playClickSound() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(900, ctx.currentTime);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.08);
+        }
+
+        function highlightSH(word) {
+            const idx = word.indexOf('sh');
+            if (idx === -1) return word;
+            const before = word.substring(0, idx);
+            const after = word.substring(idx + 2);
+            return `${before}<span class="sh-highlight">sh</span>${after}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+            renderLearnCards();
+            renderPractice();
+            renderChoose();
+            initMatch();
+            renderSpell();
+            initBingo();
+            initWordSearch();
+            initHangman();
+            renderMemory();
+            renderScramble();
+            initWheel();
+        });
+
+        function updateScore(pts) {
+            totalScore += pts;
+            document.getElementById('totalScore').textContent = totalScore;
+            if (totalScore >= currentLevel * 50) { currentLevel++; document.getElementById('currentLevel').textContent = currentLevel; showConfetti(); }
+        }
+
+        function switchTab(t) {
+            ['learn','practice','choose','match','spell','bingo','wordsearch','hangman','memory','scramble','wheel','challenge'].forEach(tab => {
+                document.getElementById(`section-${tab}`).className = tab === t ? 'section-visible' : 'section-hidden';
+                document.getElementById(`tab-${tab}`).className = tab === t ? 'tab-active px-5 py-4 rounded-2xl font-extrabold text-base transition-all' : 'tab-inactive px-5 py-4 rounded-2xl font-extrabold text-base transition-all';
+            });
+        }
+
+        // LEARN
+        function renderLearnCards() {
+            document.getElementById('learnCards').innerHTML = words.map((w,i) => `
+                <div class="learn-card h-[32rem] md:h-[36rem] cursor-pointer animate-bounceIn" style="animation-delay:${i*0.1}s" onclick="flipLearnCard(this)">
+                    <div class="learn-card-inner relative w-full h-full">
+                        <div class="learn-card-front panel rounded-3xl flex flex-col items-center justify-center p-6 shadow-xl border-4 border-gray-100">
+                            <img src="${w.image}" alt="${w.word}" class="w-72 h-72 md:w-80 md:h-80 object-contain mb-4 animate-float rounded-2xl shadow-md">
+                            <p class="text-7xl md:text-8xl font-extrabold leading-none">${highlightSH(w.word)}</p>
+                        </div>
+                        <div class="learn-card-back rounded-3xl flex flex-col items-center justify-center p-6 text-white shadow-xl" style="background:${wordColors[i]}">
+                            <img src="${w.image}" alt="${w.word}" class="w-60 h-60 md:w-72 md:h-72 object-contain mb-4 rounded-xl shadow-md">
+                            <p class="text-8xl md:text-9xl font-extrabold leading-none">${highlightSH(w.word)}</p>
+                            <button onclick="event.stopPropagation();speakWord('${w.word}');this.classList.add('playing');setTimeout(()=>this.classList.remove('playing'),500);" class="sound-btn mt-4 bg-white/30 hover:bg-white/50 text-3xl">🔊</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipLearnCard(c) { c.classList.toggle('flipped'); if(c.classList.contains('flipped')) { updateScore(5); playClickSound(); } }
+
+        function playAllWords() {
+            words.forEach((w,i) => {
+                setTimeout(() => {
+                    const card = document.getElementById('learnCards').children[i];
+                    card.classList.add('flipped','animate-wiggle');
+                    setTimeout(()=>card.classList.remove('animate-wiggle'),500);
+                    speakWord(w.word);
+                }, i * 1200);
+            });
+        }
+
+        // PRACTICE
+        function renderPractice() {
+            practiceIndex=0; practiceScore=0; currentBlank=0;
+            document.getElementById('practiceProgress').textContent='1';
+            document.getElementById('practiceTotal').textContent=practiceWords.length;
+            document.getElementById('practiceProgressBar').style.width='16%';
+            document.getElementById('practiceResult').classList.add('hidden');
+            showPracticeQ();
+        }
+
+        function showPracticeQ() {
+            const pw = practiceWords[practiceIndex];
+            const wordData = words.find(w => w.word === pw.word);
+            currentBlank = 0;
+            
+            document.getElementById('practiceArea').innerHTML=`
+                <div class="panel rounded-3xl p-10 max-w-4xl w-full shadow-xl animate-slideUp border-4 border-gray-100">
+                    <div class="text-center mb-6">
+                        <div class="flex justify-center items-center gap-4 mb-6">
+                            <img src="${wordData.image}" alt="${pw.word}" class="w-64 h-64 md:w-80 md:h-80 object-contain animate-float rounded-2xl shadow-md">
+                            <button onclick="speakWord('${pw.word}')" class="sound-btn animate-glow">🔊</button>
+                        </div>
+                        <p class="text-gray-600 text-4xl font-bold mb-4">Fill in the missing letters! 🧩</p>
+                        <div id="wordDisplay" class="flex justify-center gap-4 mb-6 flex-wrap">
+                            ${pw.pattern.split(' ').map((ch, idx) => {
+                                if (ch === '_') {
+                                    const blankIdx = pw.blanks.indexOf(idx);
+                                    return `<div class="letter-slot" id="blank-${blankIdx}" onclick="selectBlank(${blankIdx})">_</div>`;
+                                } else {
+                                    return `<div class="letter-slot filled" style="border-color:#10B981;background:#D1FAE5;color:#065F46;">${ch.toUpperCase()}</div>`;
+                                }
+                            }).join('')}
+                        </div>
+                        <p class="text-gray-500 text-2xl mb-4">Tap a blank, then choose the letter:</p>
+                        <div id="letterOptions" class="flex justify-center gap-4 flex-wrap">
+                        </div>
+                    </div>
+                </div>`;
+            
+            showBlankOptions(0);
+            setTimeout(()=>speakWord(pw.word), 500);
+        }
+
+        function showBlankOptions(blankIdx) {
+            const pw = practiceWords[practiceIndex];
+            const correctLetter = pw.answer[blankIdx];
+            const wrongLetters = allLetters.split('').filter(l => l !== correctLetter).sort(() => Math.random() - 0.5).slice(0, 3);
+            const opts = [correctLetter, ...wrongLetters].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('letterOptions').innerHTML = opts.map(o => `
+                <button onclick="fillBlank(${blankIdx}, '${o}', '${correctLetter}', this)" 
+                    class="letter-option bg-white rounded-2xl p-5 text-6xl font-extrabold text-purple-600 border-4 border-purple-200 hover:border-purple-400 shadow-lg w-24 h-24">
+                    ${o.toUpperCase()}
+                </button>
+            `).join('');
+            
+            document.querySelectorAll('.letter-slot').forEach(s => s.style.boxShadow = '');
+            const currentSlot = document.getElementById(`blank-${blankIdx}`);
+            if (currentSlot && !currentSlot.classList.contains('filled')) {
+                currentSlot.style.boxShadow = '0 0 0 4px #FBBF24';
+            }
+        }
+
+        function selectBlank(blankIdx) {
+            const pw = practiceWords[practiceIndex];
+            if (blankIdx < pw.answer.length) {
+                showBlankOptions(blankIdx);
+            }
+        }
+
+        function fillBlank(blankIdx, selected, correct, btn) {
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+            
+            const slot = document.getElementById(`blank-${blankIdx}`);
+            
+            if (selected === correct) {
+                slot.textContent = correct.toUpperCase();
+                slot.classList.add('filled', 'correct');
+                slot.style.boxShadow = '';
+                playCorrectSound();
+                updateScore(5);
+                
+                setTimeout(() => {
+                    const pw = practiceWords[practiceIndex];
+                    const nextBlank = blankIdx + 1;
+                    if (nextBlank < pw.answer.length) {
+                        showBlankOptions(nextBlank);
+                    } else {
+                        practiceScore++;
+                        setTimeout(() => {
+                            practiceIndex++;
+                            if (practiceIndex < practiceWords.length) {
+                                document.getElementById('practiceProgress').textContent = practiceIndex + 1;
+                                document.getElementById('practiceProgressBar').style.width = `${(practiceIndex + 1) / practiceWords.length * 100}%`;
+                                showPracticeQ();
+                            } else {
+                                showPracticeResult();
+                            }
+                        }, 1000);
+                    }
+                }, 600);
+            } else {
+                slot.classList.add('wrong');
+                btn.classList.add('wrong-answer');
+                playWrongSound();
+                setTimeout(() => {
+                    slot.classList.remove('wrong');
+                    buttons.forEach(b => b.disabled = false);
+                    btn.classList.remove('wrong-answer');
+                }, 800);
+            }
+        }
+
+        function showPracticeResult() {
+            document.getElementById('practiceArea').innerHTML='';
+            document.getElementById('practiceResult').classList.remove('hidden');
+            const e = practiceScore === practiceWords.length ? '' : practiceScore >= 4 ? '🎉' : '💪';
+            const t = practiceScore === practiceWords.length ? 'Perfect Score!' : practiceScore >= 4 ? 'Great Job!' : 'Keep Practicing!';
+            document.getElementById('practiceResultEmoji').textContent = e;
+            document.getElementById('practiceResultTitle').textContent = t;
+            document.getElementById('practiceResultText').textContent = `You got ${practiceScore}/${practiceWords.length} words correct! `;
+            if (practiceScore >= 4) { showConfetti(); playCorrectSound(); } else playWrongSound();
+        }
+
+        function resetPractice() { renderPractice(); }
+
+        // CHOOSE
+        function renderChoose() {
+            chooseIndex=0; chooseScore=0;
+            document.getElementById('chooseProgress').textContent='1';
+            document.getElementById('chooseTotal').textContent=chooseQuestions.length;
+            document.getElementById('chooseResult').classList.add('hidden');
+            showChooseQ();
+        }
+
+        function showChooseQ() {
+            const q = chooseQuestions[chooseIndex];
+            const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('chooseArea').innerHTML=`
+                <div class="panel rounded-3xl p-8 max-w-3xl w-full shadow-xl animate-slideUp border-4 border-gray-100">
+                    <div class="text-center">
+                        <p class="text-gray-600 text-4xl font-bold mb-4">Which word matches this picture? 👀</p>
+                        <img src="${q.image}" alt="" class="w-64 h-64 object-contain mx-auto mb-6 animate-float rounded-2xl shadow-md">
+                        <div class="grid grid-cols-3 gap-4">
+                            ${shuffledOptions.map(opt => `
+                                <button onclick="checkChoose('${opt}', '${q.correct}', this)" 
+                                    class="listen-option bg-white rounded-2xl p-6 border-4 border-purple-200 hover:border-purple-400 shadow-lg">
+                                    <span class="text-4xl font-extrabold text-purple-700">${opt}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            setTimeout(() => speakWord(q.correct), 500);
+        }
+
+        function checkChoose(selected, correct, btn) {
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+            
+            if (selected === correct) {
+                btn.classList.add('correct-answer');
+                chooseScore++;
+                updateScore(10);
+                playCorrectSound();
+                speakWord('Correct! ' + correct);
+            } else {
+                btn.classList.add('wrong-answer');
+                buttons.forEach(b => {
+                    if (b.querySelector('span')?.textContent?.toLowerCase() === correct) {
+                        b.classList.add('correct-answer');
+                    }
+                });
+                playWrongSound();
+            }
+            
+            setTimeout(() => {
+                chooseIndex++;
+                if (chooseIndex < chooseQuestions.length) {
+                    document.getElementById('chooseProgress').textContent = chooseIndex + 1;
+                    showChooseQ();
+                } else {
+                    showChooseResult();
+                }
+            }, 1500);
+        }
+
+        function showChooseResult() {
+            document.getElementById('chooseArea').innerHTML='';
+            document.getElementById('chooseResult').classList.remove('hidden');
+            const e = chooseScore === chooseQuestions.length ? '🏆' : chooseScore >= 4 ? '' : '💪';
+            const t = chooseScore === chooseQuestions.length ? 'Perfect Score!' : chooseScore >= 4 ? 'Great Job!' : 'Keep Practicing!';
+            document.getElementById('chooseResultEmoji').textContent = e;
+            document.getElementById('chooseResultTitle').textContent = t;
+            document.getElementById('chooseResultText').textContent = `You got ${chooseScore}/${chooseQuestions.length} correct! ⭐`;
+            if (chooseScore >= 4) { showConfetti(); playCorrectSound(); } else playWrongSound();
+        }
+
+        function resetChoose() { renderChoose(); }
+
+        // MATCH
+        function initMatch() {
+            matchPairsFound = 0;
+            matchSelected = null;
+            document.getElementById('matchPairs').textContent = '0';
+            document.getElementById('matchTotal').textContent = matchTotalPairs;
+            
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            const images = shuffled.map(w => ({ type: 'image', word: w.word, image: w.image, id: w.word }));
+            const wordItems = shuffled.map(w => ({ type: 'word', word: w.word, id: w.word }));
+            
+            const allItems = [...images, ...wordItems].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('matchArea').innerHTML = `
+                <div class="panel rounded-3xl p-6 max-w-5xl w-full shadow-xl border-4 border-gray-100">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+                        ${allItems.map((item, idx) => `
+                            <div class="match-item flex flex-col items-center justify-center min-h-[200px]" 
+                                 onclick="selectMatch(this, '${item.type}', '${item.word}', '${item.image || ''}')"
+                                 data-type="${item.type}" data-word="${item.word}">
+                                ${item.type === 'image' 
+                                    ? `<img src="${item.image}" alt="${item.word}" class="w-32 h-32 object-contain mb-2">`
+                                    : `<span class="text-4xl font-extrabold text-purple-700">${item.word}</span>`
+                                }
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMatch(el, type, word, image) {
+            if (el.classList.contains('matched')) return;
+            
+            playClickSound();
+            
+            if (!matchSelected) {
+                document.querySelectorAll('.match-item.selected').forEach(i => i.classList.remove('selected'));
+                el.classList.add('selected');
+                matchSelected = { el, type, word, image };
+            } else {
+                if (matchSelected.el === el) {
+                    el.classList.remove('selected');
+                    matchSelected = null;
+                    return;
+                }
+                
+                if (matchSelected.type !== type && matchSelected.word === word) {
+                    matchSelected.el.classList.remove('selected');
+                    matchSelected.el.classList.add('matched');
+                    el.classList.add('matched');
+                    matchPairsFound++;
+                    document.getElementById('matchPairs').textContent = matchPairsFound;
+                    playCorrectSound();
+                    speakWord(word);
+                    updateScore(15);
+                    matchSelected = null;
+                    
+                    if (matchPairsFound === matchTotalPairs) {
+                        setTimeout(() => {
+                            showConfetti();
+                            playCorrectSound();
+                            speakWord('Amazing! All pairs matched!');
+                            updateScore(30);
+                        }, 500);
+                    }
+                } else {
+                    el.classList.add('wrong-match');
+                    matchSelected.el.classList.add('wrong-match');
+                    playWrongSound();
+                    const prevEl = matchSelected.el;
+                    matchSelected = null;
+                    setTimeout(() => {
+                        el.classList.remove('wrong-match');
+                        prevEl.classList.remove('wrong-match');
+                    }, 600);
+                }
+            }
+        }
+
+        function resetMatch() { initMatch(); }
+
+        // SPELLING
+        function renderSpell() {
+            spellIndex=0; spellScore=0;
+            document.getElementById('spellProgress').textContent='1';
+            document.getElementById('spellTotal').textContent=words.length;
+            document.getElementById('spellResult').classList.add('hidden');
+            showSpellWord();
+        }
+
+        function showSpellWord() {
+            if (spellIndex >= words.length) { showSpellResult(); return; }
+            
+            const w = words[spellIndex];
+            spellCurrentWord = w.word;
+            spellTyped = [];
+            
+            const extraLetters = allLetters.split('').filter(l => !w.word.includes(l)).sort(() => Math.random() - 0.5).slice(0, 3);
+            const allTiles = [...w.word.split(''), ...extraLetters].sort(() => Math.random() - 0.5);
+            
+            document.getElementById('spellArea').innerHTML = `
+                <div class="panel rounded-3xl p-8 max-w-4xl w-full shadow-xl animate-slideUp border-4 border-gray-100">
+                    <div class="text-center mb-6">
+                        <div class="flex justify-center items-center gap-4 mb-4">
+                            <img src="${w.image}" alt="${w.word}" class="w-56 h-56 object-contain animate-float rounded-2xl shadow-md">
+                            <button onclick="speakWord('${w.word}')" class="sound-btn animate-glow">🔊</button>
+                        </div>
+                        <p class="text-gray-600 text-4xl font-bold mb-2">Spell the word! 🐝</p>
+                        <p class="text-gray-400 text-2xl mb-6">Tap the speaker to hear, then tap letters in order</p>
+                        
+                        <div class="flex justify-center gap-4 mb-8 flex-wrap" id="spellSlots">
+                            ${w.word.split('').map((_, i) => `<div class="letter-slot" id="spell-slot-${i}">_</div>`).join('')}
+                        </div>
+                        
+                        <div class="flex justify-center gap-4 mb-6 flex-wrap" id="spellTiles">
+                            ${allTiles.map((l, i) => `<div class="letter-tile animate-letterPop" style="background:${wordColors[i % wordColors.length]};color:white;animation-delay:${i*0.05}s" onclick="selectSpellTile(this, '${l}')" data-letter="${l}">${l.toUpperCase()}</div>`).join('')}
+                        </div>
+                        
+                        <div class="flex justify-center gap-4">
+                            <button onclick="checkSpell()" class="btn-green text-white px-8 py-4 rounded-2xl text-xl font-extrabold">✅ Check</button>
+                            <button onclick="clearSpell()" class="btn-orange text-white px-8 py-4 rounded-2xl text-xl font-extrabold">🔄 Clear</button>
+                        </div>
+                        
+                        <p class="text-center text-gray-400 text-2xl font-semibold mt-6">Word ${spellIndex+1} of ${words.length}</p>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => speakWord(w.word), 500);
+        }
+
+        function selectSpellTile(el, letter) {
+            if (el.classList.contains('used')) return;
+            
+            const nextSlotIdx = spellTyped.length;
+            if (nextSlotIdx >= spellCurrentWord.length) return;
+            
+            el.classList.add('used');
+            spellTyped.push({ el, letter });
+            
+            const slot = document.getElementById(`spell-slot-${nextSlotIdx}`);
+            slot.textContent = letter.toUpperCase();
+            slot.classList.add('filled');
+            slot.classList.add('animate-letterPop');
+            playClickSound();
+        }
+
+        function clearSpell() {
+            spellTyped.forEach(item => item.el.classList.remove('used'));
+            spellTyped = [];
+            spellCurrentWord.split('').forEach((_, i) => {
+                const slot = document.getElementById(`spell-slot-${i}`);
+                slot.textContent = '_';
+                slot.classList.remove('filled', 'correct', 'wrong');
+            });
+        }
+
+        function checkSpell() {
+            const typed = spellTyped.map(t => t.letter).join('');
+            if (typed === spellCurrentWord) {
+                spellTyped.forEach((_, i) => {
+                    const slot = document.getElementById(`spell-slot-${i}`);
+                    slot.classList.add('correct');
+                });
+                spellScore++;
+                updateScore(20);
+                playCorrectSound();
+                showConfetti();
+                speakWord('Excellent! ' + spellCurrentWord);
+                
+                setTimeout(() => {
+                    spellIndex++;
+                    if (spellIndex < words.length) {
+                        document.getElementById('spellProgress').textContent = spellIndex + 1;
+                        showSpellWord();
+                    } else {
+                        showSpellResult();
+                    }
+                }, 1500);
+            } else {
+                spellTyped.forEach((_, i) => {
+                    const slot = document.getElementById(`spell-slot-${i}`);
+                    slot.classList.add('wrong');
+                });
+                playWrongSound();
+                speakWord('Try again');
+                setTimeout(() => {
+                    spellTyped.forEach((_, i) => {
+                        const slot = document.getElementById(`spell-slot-${i}`);
+                        slot.classList.remove('wrong');
+                    });
+                    clearSpell();
+                }, 800);
+            }
+        }
+
+        function showSpellResult() {
+            document.getElementById('spellArea').innerHTML='';
+            document.getElementById('spellResult').classList.remove('hidden');
+            const e = spellScore === words.length ? '🏆' : spellScore >= 4 ? '🎉' : '💪';
+            const t = spellScore === words.length ? 'Perfect Speller!' : spellScore >= 4 ? 'Great Job!' : 'Keep Practicing!';
+            document.getElementById('spellResultEmoji').textContent = e;
+            document.getElementById('spellResultTitle').textContent = t;
+            document.getElementById('spellResultText').textContent = `You spelled ${spellScore}/${words.length} words correctly! ⭐`;
+            if (spellScore >= 4) { showConfetti(); playCorrectSound(); } else playWrongSound();
+        }
+
+        function resetSpell() { renderSpell(); }
+
+        // BINGO
+        function initBingo() {
+            bingoMarkedCount = 0; bingoCalledWords = []; bingoWon = false;
+            document.getElementById('bingoMarked').textContent = '0';
+            document.getElementById('bingoCurrentWord').classList.add('hidden');
+            bingoCard = [...words].sort(() => Math.random() - 0.5);
+            renderBingoCard();
+        }
+
+        function renderBingoCard() {
+            document.getElementById('bingoGrid').innerHTML = `
+                <div class="grid grid-cols-3 gap-5 p-6">
+                    ${bingoCard.map((w,i) => {
+                        const colorIdx = words.indexOf(w);
+                        return `<div class="bingo-cell" onclick="markBingo(${i})" id="bingoCell${i}">
+                            <img src="${w.image}" alt="${w.word}" class="bingo-img">
+                            <span class="bingo-word" style="color:${wordColors[colorIdx]}">${w.word.toUpperCase()}</span>
+                        </div>`;
+                    }).join('')}
+                </div>`;
+        }
+
+        function bingoCallWord() {
+            const remaining = words.filter(w => !bingoCalledWords.includes(w.word));
+            if (remaining.length === 0) { alert('All words called! Start new game.'); return; }
+            const nextWord = remaining[Math.floor(Math.random() * remaining.length)];
+            bingoCalledWords.push(nextWord.word);
+            document.getElementById('bingoCurrentWord').classList.remove('hidden');
+            document.getElementById('bingoWordText').textContent = nextWord.word.toUpperCase();
+            speakWord(nextWord.word);
+            playClickSound();
+        }
+
+        function repeatBingoWord() {
+            speakWord(document.getElementById('bingoWordText').textContent.toLowerCase());
+            playClickSound();
+        }
+
+        function markBingo(idx) {
+            const cell = document.getElementById(`bingoCell${idx}`);
+            if (cell.classList.contains('marked')) return;
+            cell.classList.add('marked','animate-bingoMark');
+            setTimeout(() => cell.classList.remove('animate-bingoMark'), 300);
+            bingoMarkedCount++;
+            document.getElementById('bingoMarked').textContent = bingoMarkedCount;
+            playClickSound();
+            speakWord(bingoCard[idx].word);
+            checkBingoWin();
+        }
+
+        function checkBingoWin() {
+            const lines = [[0,1,2],[3,4,5],[0,3],[1,4],[2,5],[0,4],[2,4]];
+            for (const line of lines) {
+                if (line.every(i => document.getElementById(`bingoCell${i}`)?.classList.contains('marked'))) {
+                    if (!bingoWon) {
+                        bingoWon = true;
+                        setTimeout(() => { showConfetti(); playCorrectSound(); speakWord('Bingo! You win!'); updateScore(30); }, 300);
+                    }
+                }
+            }
+        }
+
+        function resetBingo() { initBingo(); }
+
+        // WORD SEARCH
+        function initWordSearch() {
+            wsFound=[]; wsSelected=[];
+            const size=10;
+            wsGrid=[];
+            for(let r=0;r<size;r++){wsGrid[r]=[];for(let c=0;c<size;c++) wsGrid[r][c]={letter:'',found:false};}
+            const dirs=[[0,1],[1,0]];
+            words.forEach(w=>{
+                let placed=false,attempts=0;
+                while(!placed&&attempts<100){
+                    const dir=dirs[Math.floor(Math.random()*dirs.length)];
+                    const r=Math.floor(Math.random()*size),c=Math.floor(Math.random()*size);
+                    const wr=w.word.split('');
+                    let ok=true,cells=[];
+                    for(let i=0;i<wr.length;i++){
+                        const nr=r+dir[0]*i,nc=c+dir[1]*i;
+                        if(nr<0||nr>=size||nc<0||nc>=size){ok=false;break;}
+                        if(wsGrid[nr][nc].letter&&wsGrid[nr][nc].letter!==wr[i]){ok=false;break;}
+                        cells.push({r:nr,c:nc});
+                    }
+                    if(ok){wr.forEach((l,i)=>{wsGrid[cells[i].r][cells[i].c].letter=l;});placed=true;}
+                    attempts++;
+                }
+            });
+            for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!wsGrid[r][c].letter)wsGrid[r][c].letter=allLetters[Math.floor(Math.random()*26)];
+            renderWSGrid(size);
+        }
+
+        function renderWSGrid(size) {
+            const grid=document.getElementById('wsGrid');
+            grid.style.gridTemplateColumns=`repeat(${size},56px)`;
+            grid.innerHTML=wsGrid.map((row,r)=>row.map((cell,c)=>`<div class="ws-cell" data-r="${r}" data-c="${c}" onmousedown="wsMouseDown(${r},${c})" onmouseover="wsMouseOver(${r},${c})" onmouseup="wsMouseUp()" ontouchstart="wsTouchStart(${r},${c},event)" ontouchmove="wsTouchMove(event)" ontouchend="wsMouseUp()">${cell.letter.toUpperCase()}</div>`).join('')).join('');
+            document.getElementById('wsWordList').innerHTML=words.map(w=>`<span class="px-4 py-2 rounded-xl text-xl font-bold border-2 ${wsFound.includes(w.word)?'bg-green-100 border-green-400 text-green-700 line-through':'bg-gray-100 border-gray-200 text-gray-700'}">${w.word.toUpperCase()}</span>`).join('');
+            document.getElementById('wsFound').textContent=wsFound.length;
+            document.getElementById('wsTotal').textContent=words.length;
+        }
+
+        function wsMouseDown(r,c){wsDragging=true;wsStartCell={r,c};wsSelected=[{r,c}];highlightSelected();}
+        function wsMouseOver(r,c){if(!wsDragging)return;wsSelected=[{r:wsStartCell.r,c:wsStartCell.c}];const dr=r-wsStartCell.r,dc=c-wsStartCell.c;const steps=Math.max(Math.abs(dr),Math.abs(dc));const stepR=dr===0?0:dr/Math.abs(dr),stepC=dc===0?0:dc/Math.abs(dc);for(let i=1;i<=steps;i++)wsSelected.push({r:wsStartCell.r+stepR*i,c:wsStartCell.c+stepC*i});highlightSelected();}
+        function wsMouseUp(){if(!wsDragging)return;wsDragging=false;checkWSWord();wsSelected=[];document.querySelectorAll('.ws-cell.selected').forEach(el=>el.classList.remove('selected'));}
+        function wsTouchStart(r,c,e){e.preventDefault();wsMouseDown(r,c);}
+        function wsTouchMove(e){e.preventDefault();const touch=e.touches[0];const el=document.elementFromPoint(touch.clientX,touch.clientY);if(el&&el.classList.contains('ws-cell'))wsMouseOver(parseInt(el.dataset.r),parseInt(el.dataset.c));}
+        function highlightSelected(){document.querySelectorAll('.ws-cell.selected').forEach(el=>el.classList.remove('selected'));wsSelected.forEach(({r,c})=>{const el=document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);if(el&&!el.classList.contains('found'))el.classList.add('selected');});}
+        
+        function checkWSWord(){
+            const selWord=wsSelected.map(({r,c})=>wsGrid[r][c].letter).join('').toLowerCase();
+            const revWord=selWord.split('').reverse().join('');
+            const foundWord=words.find(w=>!wsFound.includes(w.word)&&(w.word===selWord||w.word===revWord));
+            if(foundWord){
+                wsFound.push(foundWord.word);
+                wsSelected.forEach(({r,c})=>{const el=document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);if(el){el.classList.add('found');wsGrid[r][c].found=true;}});
+                updateScore(15); playCorrectSound(); speakWord(foundWord.word);
+                renderWSGrid(10);
+                if(wsFound.length===words.length){showConfetti();setTimeout(()=>{playCorrectSound();speakWord('You found all words!');},500);}
+            }
+        }
+        function resetWordSearch(){initWordSearch();}
+
+        // HANGMAN
+        function initHangman(){
+            hangWord=words[Math.floor(Math.random()*words.length)].word;
+            hangGuessed=[];hangWrongCount=0;hangScoreCount=0;
+            document.getElementById('hangScore').textContent='0';
+            document.getElementById('hangWrong').textContent='0';
+            renderHangman();
+        }
+
+        function renderHangman(){
+            const display=hangWord.split('').map(l=>hangGuessed.includes(l)?l.toUpperCase():'_').join(' ');
+            const won=!display.includes('_');
+            const lost=hangWrongCount>=6;
+            const wordData=words.find(w=>w.word===hangWord);
+            
+            document.getElementById('hangArea').innerHTML=`
+                <div class="panel rounded-3xl p-8 max-w-3xl w-full shadow-xl animate-slideUp text-center border-4 border-gray-100">
+                    <div class="mb-6"><img src="${wordData.image}" alt="${hangWord}" class="w-64 h-64 md:w-80 md:h-80 object-contain mx-auto animate-float rounded-2xl shadow-md"></div>
+                    <div class="text-8xl md:text-9xl font-extrabold tracking-widest mb-6 ${won?'text-green-600':lost?'text-red-600':'text-gray-800'}">${display}</div>
+                    ${won?`<div class="text-8xl mb-4"></div><p class="text-4xl font-bold text-green-600 mb-4">You got it!</p>`:''}
+                    ${lost?`<div class="text-8xl mb-4">😢</div><p class="text-4xl font-bold text-red-600 mb-4">The word was: ${hangWord.toUpperCase()}</p>`:''}
+                    <div class="flex justify-center gap-3 flex-wrap mb-6">
+                        ${allLetters.split('').map(l=>{
+                            const guessed=hangGuessed.includes(l);
+                            const isCorrect=guessed&&hangWord.includes(l);
+                            const isWrong=guessed&&!hangWord.includes(l);
+                            return `<button onclick="guessLetter('${l}')" class="hangman-letter ${isCorrect?'correct':''} ${isWrong?'wrong':''}" ${guessed||won||lost?'disabled':''}>${l.toUpperCase()}</button>`;
+                        }).join('')}
+                    </div>
+                    <button onclick="initHangman()" class="btn-purple text-white px-8 py-4 rounded-2xl text-xl font-extrabold"> New Word</button>
+                </div>`;
+            
+            if(won){hangScoreCount++;document.getElementById('hangScore').textContent=hangScoreCount;updateScore(20);playCorrectSound();showConfetti();speakWord('Correct! ' + hangWord);}
+        }
+
+        function guessLetter(l){
+            if(hangGuessed.includes(l))return;
+            hangGuessed.push(l);
+            if(!hangWord.includes(l)){hangWrongCount++;document.getElementById('hangWrong').textContent=hangWrongCount;playWrongSound();}
+            else{playClickSound();speakWord(l);}
+            renderHangman();
+        }
+
+        // MEMORY
+        function renderMemory(){
+            memoryFlipped=[];memoryMatched=[];memoryMoves=0;
+            document.getElementById('memoryMoves').textContent='0';
+            document.getElementById('memoryPairs').textContent='0';
+            const cards=[];
+            words.forEach((w,i)=>{cards.push({type:'image',image:w.image,word:w.word,pairId:i});cards.push({type:'word',content:w.word,word:w.word,pairId:i});});
+            cards.sort(()=>Math.random()-0.5);
+            document.getElementById('memoryGrid').innerHTML=cards.map((card,idx)=>`
+                <div class="memory-card h-52 md:h-60 cursor-pointer" onclick="flipMem(this,${card.pairId},'${card.type}',${idx})" data-pair="${card.pairId}" data-type="${card.type}" data-idx="${idx}">
+                    <div class="relative w-full h-full">
+                        <div class="absolute inset-0 rounded-2xl flex items-center justify-center text-7xl shadow-lg border-4 border-gray-200" style="background:${wordColors[idx%6]}" data-front>❓</div>
+                        <div class="absolute inset-0 bg-white rounded-2xl flex flex-col items-center justify-center shadow-lg hidden border-4 border-gray-200" data-back>
+                            ${card.type==='image'?`<img src="${card.image}" alt="${card.word}" class="w-32 h-32 md:w-40 md:h-40 object-contain rounded-lg">`:`<span class="text-4xl md:text-5xl font-extrabold" style="color:${wordColors[card.pairId]}">${card.content}</span>`}
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function flipMem(el,pairId,type,idx){
+            if(el.classList.contains('matched')||memoryFlipped.length>=2)return;
+            if(memoryFlipped.some(f=>f.idx===idx))return;
+            el.querySelector('[data-front]').classList.add('hidden');
+            el.querySelector('[data-back]').classList.remove('hidden');
+            memoryFlipped.push({el,pairId,type,idx});
+            if(memoryFlipped.length===2){
+                memoryMoves++;document.getElementById('memoryMoves').textContent=memoryMoves;
+                const[a,b]=memoryFlipped;
+                if(a.pairId===b.pairId&&a.type!==b.type){
+                    a.el.classList.add('matched');b.el.classList.add('matched');
+                    memoryMatched.push(pairId);document.getElementById('memoryPairs').textContent=memoryMatched.length;
+                    updateScore(15); playCorrectSound(); speakWord(words[pairId].word);
+                    if(memoryMatched.length===words.length)setTimeout(()=>{showConfetti();playCorrectSound();},500);
+                }else{setTimeout(()=>{a.el.querySelector('[data-front]').classList.remove('hidden');a.el.querySelector('[data-back]').classList.add('hidden');b.el.querySelector('[data-front]').classList.remove('hidden');b.el.querySelector('[data-back]').classList.add('hidden');memoryFlipped=[];},1000);return;}
+                memoryFlipped=[];
+            }
+        }
+
+        // SCRAMBLE
+        function renderScramble(){scrambleIndex=0;scrambleScore=0;selectedLetters=[];document.getElementById('scrambleResult').classList.add('hidden');showScrambleWord();}
+
+        function showScrambleWord(){
+            if(scrambleIndex>=words.length){showScrambleResult();return;}
+            selectedLetters=[];
+            const w=words[scrambleIndex];
+            const scrambled=w.word.split('').sort(()=>Math.random()-0.5).join('');
+            document.getElementById('scrambleArea').innerHTML=`
+                <div class="panel rounded-3xl p-8 max-w-3xl w-full shadow-xl animate-slideUp border-4 border-gray-100">
+                    <div class="text-center mb-6">
+                        <div class="flex justify-center items-center gap-3 mb-4">
+                            <img src="${w.image}" alt="${w.word}" class="w-60 h-60 object-contain animate-float rounded-2xl shadow-md">
+                            <button onclick="speakWord('${w.word}')" class="sound-btn animate-glow">🔊</button>
+                        </div>
+                        <p class="text-gray-600 text-4xl font-bold mb-4">Tap letters to build the word! 🧩</p>
+                        <div class="flex justify-center gap-4 mb-6 flex-wrap">
+                            ${scrambled.split('').map((l,i)=>`<span class="px-7 py-6 text-6xl font-extrabold rounded-xl shadow-md border-2 cursor-pointer animate-bounceIn select-none" style="background:${wordColors[i]};color:white;border-color:${wordColors[i]};animation-delay:${i*0.08}s" onclick="selectScramble(this,'${l}')">${l.toUpperCase()}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="flex justify-center gap-4 mb-6 min-h-[6rem]">
+                        ${w.word.split('').map((_,i)=>`<div class="scramble-slot" data-index="${i}"></div>`).join('')}
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button onclick="checkScramble()" class="btn-teal text-white px-8 py-4 rounded-2xl text-xl font-extrabold">✅ Check</button>
+                        <button onclick="clearScramble()" class="btn-orange text-white px-8 py-4 rounded-2xl text-xl font-extrabold">🔄 Clear</button>
+                    </div>
+                    <p class="text-center text-gray-400 text-2xl font-semibold mt-6">Word ${scrambleIndex+1} of ${words.length}</p>
+                </div>`;
+            setTimeout(()=>speakWord(w.word), 500);
+        }
+
+        function selectScramble(el,letter){
+            if(el.classList.contains('used'))return;
+            el.classList.add('used','opacity-40');
+            const slots=document.querySelectorAll('.scramble-slot');
+            const empty=Array.from(slots).find(s=>!s.textContent);
+            if(empty){empty.textContent=letter.toUpperCase();empty.classList.add('bg-blue-50','border-solid','border-blue-400','text-blue-700');selectedLetters.push({el,letter});playClickSound();}
+        }
+
+        function clearScramble(){selectedLetters.forEach(item=>item.el.classList.remove('used','opacity-40'));selectedLetters=[];document.querySelectorAll('.scramble-slot').forEach(s=>{s.textContent='';s.classList.remove('bg-blue-50','border-solid','border-blue-400','text-blue-700');});}
+
+        function checkScramble(){
+            const w=words[scrambleIndex];
+            const answer=Array.from(document.querySelectorAll('.scramble-slot')).map(s=>s.textContent.toLowerCase()).join('');
+            if(answer===w.word){
+                scrambleScore++;updateScore(15);showConfetti();playCorrectSound();
+                speakWord('Correct! ' + w.word);
+                scrambleIndex++;clearScramble();setTimeout(showScrambleWord,1500);
+            } else {
+                document.getElementById('scrambleArea').querySelector('.panel').classList.add('animate-shake');
+                playWrongSound(); speakWord('Try again');
+                setTimeout(()=>{document.getElementById('scrambleArea').querySelector('.panel').classList.remove('animate-shake');clearScramble();},500);
+            }
+        }
+
+        function showScrambleResult(){
+            document.getElementById('scrambleArea').innerHTML='';
+            document.getElementById('scrambleResult').classList.remove('hidden');
+            const e=scrambleScore===words.length?'🏆':scrambleScore>=4?'🎉':'💪';
+            document.getElementById('scrambleResultEmoji').textContent=e;
+            document.getElementById('scrambleResultTitle').textContent=scrambleScore===words.length?'Perfect!':'Great Job!';
+            document.getElementById('scrambleResultText').textContent=`You unscrambled ${scrambleScore}/${words.length} words! ⭐`;
+            if(scrambleScore>=4){showConfetti();playCorrectSound();}
+        }
+
+        function resetScramble(){renderScramble();}
+
+        // WHEEL
+        function initWheel(){
+            const canvas=document.getElementById('wheelCanvas');
+            const ctx=canvas.getContext('2d');
+            const cx=220,cy=220,r=210;
+            const slices=words.length;
+            const arc=Math.PI*2/slices;
+            words.forEach((w,i)=>{
+                ctx.beginPath();
+                ctx.moveTo(cx,cy);
+                ctx.arc(cx,cy,r,i*arc,(i+1)*arc);
+                ctx.fillStyle=wordColors[i];
+                ctx.fill();
+                ctx.strokeStyle='#fff';
+                ctx.lineWidth=3;
+                ctx.stroke();
+                ctx.save();
+                ctx.translate(cx,cy);
+                ctx.rotate(i*arc+arc/2);
+                ctx.textAlign='right';
+                ctx.fillStyle='#fff';
+                ctx.font='bold 20px Nunito';
+                ctx.fillText(w.word.toUpperCase(),r-12,6);
+                ctx.restore();
+            });
+        }
+
+        let wheelSpinning=false;
+        function spinWheel(){
+            if(wheelSpinning)return;
+            wheelSpinning=true;
+            document.getElementById('spinBtn').disabled=true;
+            document.getElementById('wheelResult').classList.add('hidden');
+            const canvas=document.getElementById('wheelCanvas');
+            const slices=words.length;
+            const arc=Math.PI*2/slices;
+            let rotation=0;
+            const targetRotation=Math.PI*2*5+Math.random()*Math.PI*2;
+            const duration=3000;
+            const start=Date.now();
+            function animate(){
+                const elapsed=Date.now()-start;
+                const progress=Math.min(elapsed/duration,1);
+                const eased=1-Math.pow(1-progress,3);
+                rotation=targetRotation*eased;
+                canvas.style.transform=`rotate(${rotation}rad)`;
+                if(progress<1){requestAnimationFrame(animate);}
+                else{
+                    wheelSpinning=false;
+                    document.getElementById('spinBtn').disabled=false;
+                    const finalAngle=((rotation%(Math.PI*2))+(Math.PI*2))%(Math.PI*2);
+                    const sliceIdx=Math.floor(((Math.PI*2-finalAngle)%(Math.PI*2))/arc);
+                    const picked=words[sliceIdx%slices];
+                    currentWheelWord = picked.word;
+                    showWheelResult(picked);
+                }
+            }
+            animate();
+        }
+
+        function showWheelResult(w){
+            document.getElementById('wheelResult').classList.remove('hidden');
+            document.getElementById('wheelImage').src = w.image;
+            document.getElementById('wheelWord').innerHTML = highlightSH(w.word.toUpperCase());
+            document.getElementById('wheelWord').style.color = wordColors[words.indexOf(w)];
+            speakWord(w.word);
+            updateScore(10);
+        }
+
+        // CHALLENGE
+        function startChallenge(){
+            challengeTimeLeft=30;challengeCorrectCount=0;
+            document.getElementById('challengeStart').classList.add('hidden');
+            document.getElementById('challengeResult').classList.add('hidden');
+            document.getElementById('challengeArea').classList.remove('hidden');
+            document.getElementById('challengeCorrect').textContent='0';
+            document.getElementById('challengeTime').textContent='30';
+            document.getElementById('challengeTime').classList.remove('text-red-600');
+            showChallengeQ();
+            challengeTimer=setInterval(()=>{
+                challengeTimeLeft--;
+                document.getElementById('challengeTime').textContent=challengeTimeLeft;
+                if(challengeTimeLeft<=5)document.getElementById('challengeTime').classList.add('text-red-600');
+                if(challengeTimeLeft<=0){clearInterval(challengeTimer);endChallenge();}
+            },1000);
+        }
+
+        function showChallengeQ(){
+            const w=words[Math.floor(Math.random()*words.length)];
+            const wrong=words.filter(ww=>ww.word!==w.word).sort(()=>Math.random()-0.5).slice(0,3);
+            const opts=[w,...wrong].sort(()=>Math.random()-0.5);
+            document.getElementById('challengeArea').innerHTML=`
+                <div class="panel rounded-3xl p-8 max-w-3xl w-full shadow-xl animate-slideUp border-4 border-gray-100">
+                    <div class="text-center">
+                        <p class="text-gray-600 text-4xl font-bold mb-4">Which word matches? 🔊</p>
+                        <img src="${w.image}" alt="" class="w-60 h-60 object-contain mx-auto mb-4 animate-float rounded-2xl shadow-md">
+                        <button onclick="speakWord('${w.word}')" class="sound-btn mb-6">🔊</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        ${opts.map(opt=>`<button onclick="checkChallenge('${opt.word}','${w.word}',this)" class="challenge-btn bg-white rounded-2xl p-6 text-4xl font-extrabold text-blue-700 border-4 border-blue-200 hover:border-blue-400 transition-all shadow-lg">${opt.word}</button>`).join('')}
+                    </div>
+                </div>`;
+        }
+
+        function checkChallenge(sel,cor,btn){
+            btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
+            if(sel===cor){btn.classList.add('correct-answer');challengeCorrectCount++;document.getElementById('challengeCorrect').textContent=challengeCorrectCount;updateScore(5);playCorrectSound();}
+            else{btn.classList.add('wrong-answer');btn.parentElement.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()===cor)b.classList.add('correct-answer');});playWrongSound();}
+            setTimeout(()=>showChallengeQ(),800);
+        }
+
+        function endChallenge(){
+            document.getElementById('challengeArea').classList.add('hidden');
+            document.getElementById('challengeResult').classList.remove('hidden');
+            const e=challengeCorrectCount>=5?'🏆':challengeCorrectCount>=3?'🎉':'💪';
+            document.getElementById('challengeResultEmoji').textContent=e;
+            document.getElementById('challengeResultTitle').textContent=challengeCorrectCount>=5?'Champion!':challengeCorrectCount>=3?'Great Job!':'Keep Trying!';
+            document.getElementById('challengeResultText').textContent=`You got ${challengeCorrectCount} correct in 30 seconds! ⭐`;
+            document.getElementById('challengeResultStats').textContent=`Words matched: ${challengeCorrectCount} | Time: 30s`;
+            if(challengeCorrectCount>=3){showConfetti();playCorrectSound();}
+        }
+
+        function showConfetti(){
+            const container=document.getElementById('confettiContainer');
+            const colors=['#FF6B6B','#FFE66D','#4ECDC4','#A8E6CF','#FF8E53','#C084FC','#F472B6','#34D399','#FBBF24','#60A5FA'];
+            for(let i=0;i<60;i++){
+                const piece=document.createElement('div');
+                piece.className='confetti-piece';
+                piece.style.left=Math.random()*100+'vw';
+                piece.style.top='100vh';
+                piece.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+                piece.style.animationDuration=(Math.random()*2+1.5)+'s';
+                piece.style.animationDelay=Math.random()*0.8+'s';
+                piece.style.width=(Math.random()*14+6)+'px';
+                piece.style.height=piece.style.width;
+                container.appendChild(piece);
+                setTimeout(()=>piece.remove(),4000);
+            }
+        }
+    </script>
+</body>
+</html>
+
